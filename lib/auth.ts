@@ -43,7 +43,8 @@ export async function isAdminSessionValid() {
     const { payload } = await jwtVerify(token, sessionKey(), {
       algorithms: ["HS256"],
     });
-    return payload.email === process.env.ADMIN_EMAIL;
+    const configuredEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    return typeof payload.email === "string" && payload.email === configuredEmail;
   } catch {
     return false;
   }

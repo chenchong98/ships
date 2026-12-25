@@ -42,6 +42,10 @@ export async function loginAdmin(_previousState: CertificateFormState, formData:
     return { error: "Admin sign-in is not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD." };
   }
 
+  if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
+    return { error: "Admin sign-in is unavailable. Set SESSION_SECRET to at least 32 characters in the deployment environment." };
+  }
+
   if (email !== configuredEmail || !safeEqual(password, configuredPassword)) {
     return { error: "Email or password is incorrect." };
   }
