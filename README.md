@@ -32,7 +32,7 @@ For a production build, run `npm run build` and `npm start`. Set the same enviro
 
 ## How verification works
 
-The home page accepts a certificate number. A matching record shows the recipient, certificate title, issuing organization, issue/expiry dates, photo, and any additional details. Expired records are marked as expired. Each record also has a QR code that opens its public verification page directly.
+The home page accepts a certificate number. A matching record shows the recipient, certificate type (Licence, GMDSS, or Ship Security Officer), issuing organization, rank, limitation, nationality, issue/expiry dates, photo, and any additional details. Expired records are marked as expired. When an administrator adds a certificate, its QR code is generated on the confirmation page and opens that public verification record directly.
 
 ## Deployment notes
 

@@ -1,22 +1,10 @@
-"use client";
+import { MaritimeFooter, MaritimeHeader } from "@/components/maritime-site-chrome";
+import { ScrollToTop } from "@/components/scroll-to-top";
 
 export default function HomePage() {
   return (
     <div className="maritime-page">
-      <header className="maritime-header">
-        <a className="maritime-brand" href="/" aria-label="Ghana Maritime Authority verification">
-          <svg className="maritime-brand-mark" viewBox="0 0 82 58" role="img" aria-label="GMA">
-            <circle cx="41" cy="29" r="24" fill="#fff" stroke="#1f3a6e" strokeWidth="3" />
-            <path d="M20 35c8 0 10-12 21-12 10 0 13 12 22 12" fill="none" stroke="#1f3a6e" strokeWidth="3" />
-            <path d="M25 42c7-3 10 3 16 0 7-3 10 3 16 0" fill="none" stroke="#d8a33d" strokeWidth="2" />
-            <text x="41" y="31" textAnchor="middle" fill="#1f3a6e" fontSize="12" fontWeight="800">GMA</text>
-          </svg>
-        </a>
-        <nav className="maritime-nav" aria-label="Primary navigation">
-          <a className="active" href="/">VERIFICATION</a>
-          <a href="/admin/login">JOBS</a>
-        </nav>
-      </header>
+      <MaritimeHeader />
 
       <section className="maritime-hero">
         <h1>SEAFARER CERTIFICATE VERIFICATION</h1>
@@ -88,19 +76,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="maritime-footer">
-        <div>&copy; 2026 GMA-VERIFY.</div>
-        <div className="maritime-service">A service of <strong>Ghana Maritime Authority</strong></div>
-      </footer>
-      <button
-        className="maritime-scroll-top"
-        aria-label="Scroll to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <polyline points="6 15 12 9 18 15" />
-        </svg>
-      </button>
+      <MaritimeFooter />
+      <ScrollToTop />
     </div>
   );
 }

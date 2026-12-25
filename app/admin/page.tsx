@@ -31,7 +31,7 @@ export default async function AdminPage() {
               {certificates.map((certificate) => (
                 <Link className="record-row" href={`/admin/certificates/${certificate.id}`} key={certificate.id}>
                   <span className="record-initial">{certificate.recipient_name.slice(0, 1).toUpperCase()}</span>
-                  <span className="record-row-main"><strong>{certificate.recipient_name}</strong><small>{certificate.certificate_number} · {certificate.program_name}</small></span>
+                  <span className="record-row-main"><strong>{certificate.recipient_name}</strong><small>{certificate.certificate_number} · {certificate.certificate_type || certificate.program_name}</small></span>
                   <span className="record-row-date">{formatDate(certificate.issued_on)}</span>
                   <span aria-hidden="true" className="row-arrow">↗</span>
                 </Link>

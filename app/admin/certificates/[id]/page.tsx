@@ -23,6 +23,7 @@ export default async function AdminCertificatePage({ params }: { params: Promise
         <div className="qr-copy">
           <p className="eyebrow">QR CODE GENERATED</p>
           <h1>{certificate.recipient_name}</h1>
+          <p className="qr-description">{certificate.certificate_type || certificate.program_name} · {certificate.certificate_number}</p>
           <p className="qr-description">Print this code on the certificate. Scanning it opens the official public verification record.</p>
           <div className="qr-meta"><span>CERTIFICATE NUMBER</span><strong>{certificate.certificate_number}</strong></div>
           <a className="primary-button qr-open-link" href={verifyUrl} target="_blank" rel="noreferrer">Open verification page <span>↗</span></a>

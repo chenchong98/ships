@@ -8,8 +8,17 @@ CREATE TABLE IF NOT EXISTS certificates (
   expires_on date,
   photo_path text,
   details text,
+  certificate_type text,
+  rank text,
+  limitation text,
+  nationality text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE certificates ADD COLUMN IF NOT EXISTS certificate_type text;
+ALTER TABLE certificates ADD COLUMN IF NOT EXISTS rank text;
+ALTER TABLE certificates ADD COLUMN IF NOT EXISTS limitation text;
+ALTER TABLE certificates ADD COLUMN IF NOT EXISTS nationality text;
 
 CREATE INDEX IF NOT EXISTS certificates_created_at_idx
   ON certificates (created_at DESC);

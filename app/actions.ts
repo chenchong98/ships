@@ -10,15 +10,18 @@ export type CertificateFormState = { error?: string };
 
 const certificateSchema = z
   .object({
+    certificateType: z.enum(["Licence", "GMDSS", "Ship Security Officer"]),
     certificateNumber: z.string().trim().min(1, "Certificate number is required.").max(100),
     recipientName: z.string().trim().min(1, "Recipient name is required.").max(160),
-    programName: z.string().trim().min(1, "Certificate title is required.").max(180),
     issuerName: z.string().trim().min(1, "Issuer is required.").max(180),
+    rank: z.string().trim().min(1, "Rank is required.").max(120),
+    limitation: z.string().trim().min(1, "Limitation is required.").max(500),
+    nationality: z.string().trim().min(1, "Nationality is required.").max(100),
     issuedOn: z.iso.date("Enter a valid issue date."),
-    expiresOn: z.union([z.literal(""), z.iso.date("Enter a valid expiry date.")]),
+    expiresOn: z.iso.date("Enter a valid expiry date."),
     details: z.string().trim().max(3000, "Additional details must be under 3,000 characters."),
   })
-  .refine((value) => !value.expiresOn || value.expiresOn >= value.issuedOn, {
+  .refine((value) => value.expiresOn >= value.issuedOn, {
     path: ["expiresOn"],
     message: "Expiry date must be on or after the issue date.",
   });
@@ -59,10 +62,13 @@ export async function createCertificate(
   await requireAdmin();
 
   const parsed = certificateSchema.safeParse({
+    certificateType: formData.get("certificateType"),
     certificateNumber: formData.get("certificateNumber"),
     recipientName: formData.get("recipientName"),
-    programName: formData.get("programName"),
     issuerName: formData.get("issuerName"),
+    rank: formData.get("rank"),
+    limitation: formData.get("limitation"),
+    nationality: formData.get("nationality"),
     issuedOn: formData.get("issuedOn"),
     expiresOn: formData.get("expiresOn"),
     details: formData.get("details") ?? "",
@@ -81,7 +87,6 @@ export async function createCertificate(
     photoPath = await storeCertificatePhoto(photo);
     id = await insertCertificate({
       ...parsed.data,
-      expiresOn: parsed.data.expiresOn || null,
       details: parsed.data.details || null,
       photoPath,
     });

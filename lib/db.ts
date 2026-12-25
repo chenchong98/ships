@@ -23,6 +23,10 @@ export type Certificate = {
   expires_on: string | null;
   photo_path: string | null;
   details: string | null;
+  certificate_type: string | null;
+  rank: string | null;
+  limitation: string | null;
+  nationality: string | null;
   created_at: Date;
 };
 
@@ -31,7 +35,7 @@ export async function findCertificate(number: string) {
     `SELECT id, certificate_number, recipient_name, program_name, issuer_name,
             to_char(issued_on, 'YYYY-MM-DD') AS issued_on,
             to_char(expires_on, 'YYYY-MM-DD') AS expires_on,
-            photo_path, details, created_at
+            photo_path, details, certificate_type, rank, limitation, nationality, created_at
        FROM certificates
       WHERE lower(certificate_number) = lower($1)
       LIMIT 1`,
@@ -45,7 +49,7 @@ export async function listCertificates() {
     `SELECT id, certificate_number, recipient_name, program_name, issuer_name,
             to_char(issued_on, 'YYYY-MM-DD') AS issued_on,
             to_char(expires_on, 'YYYY-MM-DD') AS expires_on,
-            photo_path, details, created_at
+            photo_path, details, certificate_type, rank, limitation, nationality, created_at
        FROM certificates
       ORDER BY created_at DESC`,
   );
@@ -57,7 +61,7 @@ export async function getCertificate(id: string) {
     `SELECT id, certificate_number, recipient_name, program_name, issuer_name,
             to_char(issued_on, 'YYYY-MM-DD') AS issued_on,
             to_char(expires_on, 'YYYY-MM-DD') AS expires_on,
-            photo_path, details, created_at
+            photo_path, details, certificate_type, rank, limitation, nationality, created_at
        FROM certificates
       WHERE id = $1
       LIMIT 1`,

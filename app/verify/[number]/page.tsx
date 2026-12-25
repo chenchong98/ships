@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { CertificateResult } from "@/components/certificate-result";
+import { MaritimeFooter, MaritimeHeader } from "@/components/maritime-site-chrome";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { findCertificate } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -10,8 +12,13 @@ export default async function CertificatePage({ params }: { params: Promise<{ nu
   if (!certificate) notFound();
 
   return (
-    <section className="verify-shell">
-      <CertificateResult certificate={certificate} searchedNumber={number} />
-    </section>
+    <div className="maritime-page maritime-result-page">
+      <MaritimeHeader />
+      <main className="maritime-result-main">
+        <CertificateResult certificate={certificate} searchedNumber={number} />
+      </main>
+      <MaritimeFooter />
+      <ScrollToTop />
+    </div>
   );
 }

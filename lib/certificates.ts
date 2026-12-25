@@ -41,12 +41,15 @@ export async function removeCertificatePhoto(photoPath: string | null) {
 }
 
 export async function insertCertificate(certificate: {
+  certificateType: string;
   certificateNumber: string;
   recipientName: string;
-  programName: string;
   issuerName: string;
+  rank: string;
+  limitation: string;
+  nationality: string;
   issuedOn: string;
-  expiresOn: string | null;
+  expiresOn: string;
   details: string | null;
   photoPath: string | null;
 }) {
@@ -54,18 +57,22 @@ export async function insertCertificate(certificate: {
   await db.query(
     `INSERT INTO certificates
       (id, certificate_number, recipient_name, program_name, issuer_name,
-       issued_on, expires_on, details, photo_path)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+       issued_on, expires_on, details, photo_path, certificate_type, rank, limitation, nationality)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
     [
       id,
       certificate.certificateNumber,
       certificate.recipientName,
-      certificate.programName,
+      certificate.certificateType,
       certificate.issuerName,
       certificate.issuedOn,
       certificate.expiresOn,
       certificate.details,
       certificate.photoPath,
+      certificate.certificateType,
+      certificate.rank,
+      certificate.limitation,
+      certificate.nationality,
     ],
   );
   return id;
