@@ -84,18 +84,36 @@ export async function createCertificate(
   if (!(photo instanceof File) || photo.size === 0) {
     return { error: "A certificate photo is required." };
   }
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    return { error: "Photo storage is not configured. Connect a Vercel Blob store to this project and redeploy." };
+  }
 
-  let photoPath: string | null = null;
-  let id: string;
+  let photoPath: string;
   try {
     photoPath = await storeCertificatePhoto(photo);
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith("Choose an image")) {
+      return { error: error.message };
+    }
+    if (error instanceof Error && error.message.startsWith("Photo must")) {
+      return { error: error.message };
+    }
+    if (error instanceof Error && error.message.startsWith("The uploaded file")) {
+      return { error: error.message };
+    }
+    console.error("Certificate photo upload failed:", error);
+    return { error: "Photo upload failed. Check the Vercel Blob store configuration and try again." };
+  }
+
+  let id: string;
+  try {
     id = await insertCertificate({
       ...parsed.data,
       details: parsed.data.details || null,
       photoPath,
     });
   } catch (error) {
-    if (photoPath) await removeCertificatePhoto(photoPath);
+    await removeCertificatePhoto(photoPath);
     if (error instanceof Error && error.message.includes("duplicate key")) {
       return { error: "That certificate number is already in use." };
     }

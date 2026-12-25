@@ -22,7 +22,7 @@ export function CreateCertificateForm() {
         <div className="field"><label htmlFor="issuedOn">ISSUE DATE *</label><input id="issuedOn" name="issuedOn" type="date" required /></div>
         <div className="field"><label htmlFor="expiresOn">EXPIRY DATE *</label><input id="expiresOn" name="expiresOn" type="date" required /></div>
         <div className="field full-field"><label htmlFor="details">ADDITIONAL DETAILS <span className="optional-label">OPTIONAL</span></label><textarea id="details" name="details" rows={3} maxLength={3000} placeholder="Any additional information to display on the public record" /></div>
-        <div className="field full-field"><label htmlFor="photo">RECIPIENT PHOTO *</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required /><span className="input-hint">JPEG, PNG, or WebP. Maximum file size 5 MB.</span></div>
+        <div className="field full-field"><label htmlFor="photo">RECIPIENT PHOTO *</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required /><span className="input-hint">JPEG, PNG, or WebP. Maximum file size 4 MB.</span></div>
       </div>
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
       <button className="primary-button form-submit" disabled={pending}>{pending ? "Saving record..." : "Save record & generate QR"} <span>↗</span></button>

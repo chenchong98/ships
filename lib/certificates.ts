@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { del, put } from "@vercel/blob";
 import { db } from "@/lib/db";
 
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const PHOTO_TYPES = {
   "image/jpeg": { extension: "jpg", signature: [0xff, 0xd8, 0xff] },
   "image/png": { extension: "png", signature: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] },
@@ -12,7 +11,7 @@ const PHOTO_TYPES = {
 
 export async function storeCertificatePhoto(file: File) {
   if (file.size === 0 || file.size > MAX_PHOTO_BYTES) {
-    throw new Error("Choose an image smaller than 5 MB.");
+    throw new Error("Choose an image smaller than 4 MB.");
   }
 
   const fileType = PHOTO_TYPES[file.type as keyof typeof PHOTO_TYPES];
@@ -27,17 +26,26 @@ export async function storeCertificatePhoto(file: File) {
   }
 
   const fileName = `${randomUUID()}.${fileType.extension}`;
-  const uploadDirectory = path.join(process.cwd(), "public", "uploads");
-  await mkdir(uploadDirectory, { recursive: true });
-  await writeFile(path.join(uploadDirectory, fileName), bytes, { flag: "wx" });
-  return `/uploads/${fileName}`;
+  const blob = await put(fileName, bytes, {
+    access: "public",
+    addRandomSuffix: false,
+    contentType: file.type,
+  });
+  return blob.url;
 }
 
-export async function removeCertificatePhoto(photoPath: string | null) {
-  if (!photoPath || !/^\/uploads\/[a-f0-9-]+\.(jpg|png|webp)$/.test(photoPath)) return;
-  await unlink(path.join(process.cwd(), "public", photoPath.slice(1))).catch((error: NodeJS.ErrnoException) => {
-    if (error.code !== "ENOENT") throw error;
-  });
+export async function removeCertificatePhoto(photoUrl: string | null) {
+  if (!photoUrl) return;
+
+  let url: URL;
+  try {
+    url = new URL(photoUrl);
+  } catch {
+    return;
+  }
+
+  if (url.protocol !== "https:" || !url.hostname.endsWith(".public.blob.vercel-storage.com")) return;
+  await del(url.href);
 }
 
 export async function insertCertificate(certificate: {

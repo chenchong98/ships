@@ -38,5 +38,6 @@ The home page accepts a certificate number. A matching record shows the recipien
 
 - Admin access is configured with `ADMIN_EMAIL` and `ADMIN_PASSWORD`; there is no public registration or password reset flow. Keep these secrets private and rotate them if exposed.
 - Admin session cookies are HTTP-only, same-site, and secure in production. `SESSION_SECRET` must be a high-entropy secret of at least 32 characters.
-- Uploaded photos are stored in `public/uploads` and are served publicly as part of the certificate record. Use persistent storage for this directory in production; ephemeral serverless filesystems will not retain uploads.
-- The database schema is in `db/schema.sql`. `npm run db:init` applies it idempotently; back up the database and uploaded files together.
+- Uploaded photos are stored in Vercel Blob and served publicly as part of the certificate record. Connect a Blob store to the Vercel project so `BLOB_READ_WRITE_TOKEN` is available. Local development also requires a Blob token.
+- To connect Blob, open the Vercel project’s **Storage** tab, create a **Blob** store, and connect it to this project and the Production environment. Vercel adds `BLOB_READ_WRITE_TOKEN`; redeploy after connecting the store.
+- The database schema is in `db/schema.sql`. `npm run db:init` applies it idempotently; database records and Blob objects must be backed up separately.
