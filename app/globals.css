@@ -253,6 +253,7 @@ main { min-height: calc(100vh - 142px); }
 .maritime-brand-mark {
   height: 50px;
   width: 71px;
+  object-fit: contain;
   transform: scale(1.15);
   transform-origin: left center;
 }
