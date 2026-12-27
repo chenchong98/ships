@@ -84,8 +84,11 @@ export async function createCertificate(
   if (!(photo instanceof File) || photo.size === 0) {
     return { error: "A certificate photo is required." };
   }
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
-    return { error: "Photo storage is not configured. Connect a Vercel Blob store to this project and redeploy." };
+  const hasBlobCredentials = Boolean(process.env.BLOB_READ_WRITE_TOKEN) ||
+    (Boolean(process.env.BLOB_STORE_ID) &&
+      (process.env.VERCEL === "1" || Boolean(process.env.VERCEL_OIDC_TOKEN)));
+  if (!hasBlobCredentials) {
+    return { error: "Photo storage is not configured. Connect the Vercel Blob store to this project and redeploy." };
   }
 
   let photoPath: string;
