@@ -9,8 +9,8 @@ export function MaritimeHeader() {
           className="maritime-brand-mark"
           src="/gma-logo.png"
           alt="Ghana Maritime Authority"
-          width={200}
-          height={140}
+          width={250}
+          height={94}
         />
       </Link>
       <nav className="maritime-nav" aria-label="Primary navigation">
