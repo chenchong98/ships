@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export function MaritimeHeader() {
+export function MaritimeHeader({ activePage = "verification" }: { activePage?: "verification" | "jobs" }) {
   return (
     <header className="maritime-header">
       <Link className="maritime-brand" href="/" aria-label="Ghana Maritime Authority verification">
@@ -14,8 +14,8 @@ export function MaritimeHeader() {
         />
       </Link>
       <nav className="maritime-nav" aria-label="Primary navigation">
-        <Link className="active" href="/">VERIFICATION</Link>
-        <Link href="/admin/login">JOBS</Link>
+        <Link className={activePage === "verification" ? "active" : undefined} href="/">VERIFICATION</Link>
+        <Link className={activePage === "jobs" ? "active" : undefined} href="/jobs">JOBS</Link>
       </nav>
     </header>
   );
