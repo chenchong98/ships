@@ -486,77 +486,50 @@ main { min-height: calc(100vh - 142px); }
 .maritime-scroll-top svg { width: 18px; height: 18px; }
 
 .jobs-page {
-  max-width: 2000px;
-  min-height: 100vh;
+  max-width: 1000px;
+  min-height: calc(100vh - 40px);
   display: flex;
   flex-direction: column;
 }
-
-.jobs-page .maritime-header {
-  height: 100px;
-  flex: 0 0 100px;
-  padding: 10px 38px;
-  align-items: center;
-}
-
-.jobs-page .maritime-brand {
-  align-items: center;
-  height: 76px;
-}
-
-.jobs-page .maritime-brand-mark {
-  height: 76px;
-  max-width: 260px;
-}
-
-.jobs-page .maritime-nav {
-  align-items: center;
-  height: auto;
-  gap: 48px;
-  padding-right: 28px;
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.jobs-page .maritime-nav a { color: #777; }
-.jobs-page .maritime-nav a.active { color: #174e7a; border-bottom: 0; }
-.jobs-page .maritime-nav a:hover { color: #174e7a; }
 
 .jobs-main { flex: 1; }
 
 .jobs-hero {
-  min-height: 540px;
-  padding: 70px 8% 85px;
+  min-height: 375px;
+  padding: 45px 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   color: #fff;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(12, 72, 117, .36), transparent 55%),
-    repeating-linear-gradient(165deg, transparent 0 45px, rgba(38, 159, 207, .08) 46px 49px, transparent 50px 90px),
-    linear-gradient(115deg, #04152d, #063d70 48%, #06254a);
+    linear-gradient(rgba(18,35,58,.65), rgba(18,35,58,.65)),
+    url("https://verify.ghanamaritime.gov.gh/ctn-static/website/frontend/img/bg/9.jpg")
+    50% 15% / 270% auto no-repeat;
 }
 
 .jobs-hero h1 {
   margin: 0;
   color: #fff;
-  font-size: clamp(29px, 3.2vw, 48px);
+  font-size: 34px;
   font-weight: 300;
   line-height: 1.2;
-  letter-spacing: .3px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
 }
 
 .jobs-hero h1 strong { font-weight: 700; }
 
 .jobs-search {
   width: 100%;
-  max-width: 1100px;
-  height: 96px;
+  max-width: 800px;
+  height: 44px;
   display: flex;
   background: #fff;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
 }
 
 .jobs-search input {
@@ -564,97 +537,54 @@ main { min-height: calc(100vh - 142px); }
   min-width: 0;
   border: 0;
   outline: 0;
-  padding: 0 24px;
-  color: #444;
-  font-size: 24px;
+  padding: 0 16px;
+  color: #555;
+  font-size: 15px;
+  font-weight: 300;
 }
 
-.jobs-search input::placeholder { color: #999; }
+.jobs-search input::placeholder { color: #888; }
 
 .jobs-search button {
-  flex: 0 0 132px;
+  flex: 0 0 68px;
   border: 0;
-  background: #3698d6;
+  background: #5aa9e6;
   color: #fff;
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
-.jobs-search button:hover { background: #2585c2; }
-.jobs-search button svg { width: 36px; height: 36px; }
+.jobs-search button:hover { background: #4795d1; }
+.jobs-search button svg { width: 18px; height: 18px; }
 
 .jobs-info {
-  padding: 100px 8% 115px;
+  padding: 70px 40px 90px;
   text-align: center;
 }
 
-.jobs-info h2 {
-  margin: 0;
-  color: #5a5a5a;
-  font-size: 34px;
-  font-weight: 400;
-}
-
 .jobs-rule {
-  width: 140px;
-  height: 4px;
-  margin: 22px auto 42px;
+  width: 70px;
+  height: 2px;
+  margin: 18px auto 30px;
   background: #555;
 }
 
 .jobs-intro {
   margin: 0;
-  color: #5a5a5a;
-  font-size: 20px;
-  line-height: 1.8;
-}
-
-.jobs-features {
-  max-width: 1120px;
-  margin: 90px auto 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 90px;
-  text-align: left;
-}
-
-.jobs-features article {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
+  color: #4d4d4d;
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 .jobs-feature-icon {
-  flex: 0 0 42px;
-  color: #7ec52d;
-  font-size: 44px;
+  color: #8bc34a;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 1;
-}
-
-.jobs-features h3 {
-  margin: 0 0 18px;
-  color: #555;
-  font-size: 24px;
-}
-
-.jobs-features p {
-  margin: 0;
-  color: #5d5d5d;
-  font-size: 17px;
-  line-height: 1.8;
 }
 
 .jobs-footer {
-  min-height: 48px;
-  padding: 12px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #3e3e3e;
-  color: #e0e0e0;
-  font-size: 14px;
+  margin-top: auto;
 }
 
 .jobs-footer strong { color: #fff; }
@@ -666,18 +596,10 @@ body:has(.maritime-page) {
 
 @media (max-width: 820px) {
   .maritime-page { margin: 0 auto; }
-  .jobs-page .maritime-header { height: auto; flex-basis: auto; padding: 12px 20px; }
-  .jobs-page .maritime-brand-mark { height: 56px; }
-  .jobs-page .maritime-brand { height: 56px; }
-  .jobs-page .maritime-nav { gap: 25px; padding: 0; font-size: 14px; }
-  .jobs-hero { min-height: 390px; padding: 55px 24px; }
-  .jobs-search { height: 64px; }
-  .jobs-search input { padding: 0 16px; font-size: 17px; }
-  .jobs-search button { flex-basis: 72px; }
-  .jobs-search button svg { width: 27px; height: 27px; }
-  .jobs-info { padding: 70px 28px 85px; }
-  .jobs-features { gap: 36px; margin-top: 65px; }
-  .jobs-features p { font-size: 14px; }
+  .jobs-hero { min-height: 340px; padding: 40px 24px; }
+  .jobs-hero h1 { font-size: 24px; }
+  .jobs-info { padding: 50px 24px 70px; }
+  .jobs-features { grid-template-columns: 1fr; gap: 30px; }
   .maritime-header {
     height: auto;
     min-height: 70px;
@@ -821,20 +743,17 @@ body:has(.maritime-page) {
 .maritime-result-main > .empty-result { max-width: 820px; margin: 42px auto; background: #fff; border: 1px solid #e1e6e9; }
 
 @media (max-width: 640px) {
-  .jobs-hero { min-height: 330px; padding: 45px 18px; gap: 22px; }
-  .jobs-hero h1 { font-size: 27px; }
-  .jobs-search { height: 56px; }
-  .jobs-search input { font-size: 14px; }
-  .jobs-search button { flex-basis: 58px; }
-  .jobs-info { padding: 55px 22px 65px; }
-  .jobs-info h2 { font-size: 27px; }
-  .jobs-rule { width: 95px; margin: 17px auto 30px; }
-  .jobs-intro { font-size: 16px; }
-  .jobs-features { grid-template-columns: 1fr; gap: 32px; margin-top: 55px; }
-  .jobs-features article { gap: 16px; }
-  .jobs-features h3 { font-size: 19px; margin-bottom: 10px; }
-  .jobs-features p { font-size: 13px; }
-  .jobs-footer { flex-direction: column; gap: 8px; text-align: center; }
+  .jobs-hero { min-height: 300px; padding: 35px 18px; }
+  .jobs-hero h1 { font-size: 21px; }
+  .jobs-search { height: 44px; }
+  .jobs-search input { font-size: 13px; }
+  .jobs-search button { flex-basis: 56px; }
+  .jobs-info { padding: 42px 22px 55px; }
+  .jobs-info h2 { font-size: 22px; }
+  .jobs-rule { margin: 14px auto 24px; }
+  .jobs-intro { font-size: 13px; }
+  .jobs-features h3 { font-size: 15px; }
+  .jobs-features p { font-size: 12px; }
   .maritime-result-page { min-height: 100vh; }
   .maritime-result-main { padding: 26px 16px 48px; }
   .maritime-record-heading { padding: 23px 20px; }

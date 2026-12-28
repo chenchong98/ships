@@ -26,7 +26,7 @@ export default function JobsPage() {
           </form>
         </section>
 
-        <section className="jobs-info">
+        <section className="jobs-info maritime-info">
           <h2>GMA ONLINE JOBS</h2>
           <div className="jobs-rule" />
           <p className="jobs-intro">
@@ -34,9 +34,9 @@ export default function JobsPage() {
             <br />
             The best place to start your job search.
           </p>
-          <div className="jobs-features">
-            <article>
-              <span className="jobs-feature-icon" aria-hidden="true">♧</span>
+          <div className="jobs-features maritime-features">
+            <article className="maritime-feature">
+              <span className="maritime-feature-icon jobs-feature-icon" aria-hidden="true">♧</span>
               <div>
                 <h3>SEARCH</h3>
                 <p>
@@ -45,8 +45,8 @@ export default function JobsPage() {
                 </p>
               </div>
             </article>
-            <article>
-              <span className="jobs-feature-icon jobs-bolt" aria-hidden="true">ϟ</span>
+            <article className="maritime-feature">
+              <span className="maritime-feature-icon jobs-feature-icon" aria-hidden="true">ϟ</span>
               <div>
                 <h3>SMS/EMAIL</h3>
                 <p>
@@ -58,7 +58,7 @@ export default function JobsPage() {
           </div>
         </section>
       </main>
-      <footer className="jobs-footer">
+      <footer className="jobs-footer maritime-footer">
         <span>© 2026 GMA-JOB SEEKER</span>
         <span>A service of <strong>Ghana Maritime Authority</strong></span>
       </footer>
