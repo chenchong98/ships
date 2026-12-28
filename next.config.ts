@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "4.3mb",
     },
   },
+  async rewrites() {
+    return [
+      { source: "/certificateverification", destination: "/verify" },
+      { source: "/certificateverification/:number", destination: "/verify/:number" },
+    ];
+  },
 };
 
 export default nextConfig;

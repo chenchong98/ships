@@ -13,7 +13,7 @@ export default async function AdminCertificatePage({ params }: { params: Promise
   if (!certificate) notFound();
 
   const baseUrl = process.env.APP_URL || "http://localhost:3000";
-  const verifyUrl = `${baseUrl.replace(/\/$/, "")}/verify/${encodeURIComponent(certificate.certificate_number)}`;
+  const verifyUrl = `${baseUrl.replace(/\/$/, "")}/certificateverification/${encodeURIComponent(certificate.certificate_number)}`;
   const qrDataUrl = await QRCode.toDataURL(verifyUrl, { width: 280, margin: 2, color: { dark: "#173d35", light: "#ffffff" } });
 
   return (
